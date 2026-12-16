@@ -14,6 +14,481 @@ export type Database = {
   }
   public: {
     Tables: {
+      areas: {
+        Row: {
+          budget: number
+          color: string | null
+          created_at: string
+          description: string | null
+          icon: string
+          id: string
+          name: string
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          budget?: number
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          name: string
+          project_id: string
+        }
+        Update: {
+          budget?: number
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string
+          id?: string
+          name?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "areas_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contract_amount_changes: {
+        Row: {
+          contract_id: string
+          created_at: string
+          date: string
+          id: string
+          next_amount: number
+          previous_amount: number
+          project_id: string
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          contract_id: string
+          created_at?: string
+          date?: string
+          id?: string
+          next_amount: number
+          previous_amount: number
+          project_id: string
+          reason: string
+        }
+        Update: {
+          contract_id?: string
+          created_at?: string
+          date?: string
+          id?: string
+          next_amount?: number
+          previous_amount?: number
+          project_id?: string
+          reason?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "amount_changes_contract_fk"
+            columns: ["contract_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "labor_contracts"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "contract_amount_changes_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      expense_installments: {
+        Row: {
+          amount: number
+          created_at: string
+          due_date: string
+          expense_id: string
+          id: string
+          number: number
+          paid_amount: number | null
+          paid_at: string | null
+          payment_method: string | null
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          due_date: string
+          expense_id: string
+          id?: string
+          number: number
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          project_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          due_date?: string
+          expense_id?: string
+          id?: string
+          number?: number
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expense_installments_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "installments_expense_fk"
+            columns: ["expense_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "expenses"
+            referencedColumns: ["id", "project_id"]
+          },
+        ]
+      }
+      expenses: {
+        Row: {
+          area_id: string | null
+          category: string
+          created_at: string
+          date: string
+          description: string
+          id: string
+          notes: string | null
+          payment_method: string
+          project_id: string
+          receipt: string | null
+          supplier_id: string | null
+          total_amount: number
+        }
+        ComputedFields: never
+        Insert: {
+          area_id?: string | null
+          category: string
+          created_at?: string
+          date?: string
+          description: string
+          id?: string
+          notes?: string | null
+          payment_method: string
+          project_id: string
+          receipt?: string | null
+          supplier_id?: string | null
+          total_amount: number
+        }
+        Update: {
+          area_id?: string | null
+          category?: string
+          created_at?: string
+          date?: string
+          description?: string
+          id?: string
+          notes?: string | null
+          payment_method?: string
+          project_id?: string
+          receipt?: string | null
+          supplier_id?: string | null
+          total_amount?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "expenses_area_fk"
+            columns: ["area_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "expenses_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "expenses_supplier_fk"
+            columns: ["supplier_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id", "project_id"]
+          },
+        ]
+      }
+      labor_contracts: {
+        Row: {
+          amount: number
+          area_id: string | null
+          created_at: string
+          date: string
+          end_date: string | null
+          exec_status: string
+          id: string
+          notes: string | null
+          professional_id: string
+          project_id: string
+          service: string
+          start_date: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          area_id?: string | null
+          created_at?: string
+          date?: string
+          end_date?: string | null
+          exec_status?: string
+          id?: string
+          notes?: string | null
+          professional_id: string
+          project_id: string
+          service: string
+          start_date?: string | null
+        }
+        Update: {
+          amount?: number
+          area_id?: string | null
+          created_at?: string
+          date?: string
+          end_date?: string | null
+          exec_status?: string
+          id?: string
+          notes?: string | null
+          professional_id?: string
+          project_id?: string
+          service?: string
+          start_date?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_area_fk"
+            columns: ["area_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "contracts_professional_fk"
+            columns: ["professional_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "professionals"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "labor_contracts_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      labor_payments: {
+        Row: {
+          amount: number
+          contract_id: string
+          created_at: string
+          date: string | null
+          due_date: string
+          id: string
+          notes: string | null
+          number: number
+          paid_amount: number | null
+          paid_at: string | null
+          payment_method: string | null
+          project_id: string
+          receipt: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          contract_id: string
+          created_at?: string
+          date?: never
+          due_date?: string
+          id?: string
+          notes?: string | null
+          number: number
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          project_id: string
+          receipt?: string | null
+        }
+        Update: {
+          amount?: number
+          contract_id?: string
+          created_at?: string
+          date?: never
+          due_date?: string
+          id?: string
+          notes?: string | null
+          number?: number
+          paid_amount?: number | null
+          paid_at?: string | null
+          payment_method?: string | null
+          project_id?: string
+          receipt?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "labor_payments_contract_fk"
+            columns: ["contract_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "labor_contracts"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "labor_payments_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      materials: {
+        Row: {
+          area_id: string | null
+          category: string
+          created_at: string
+          date: string
+          expense_id: string | null
+          id: string
+          name: string
+          notes: string | null
+          project_id: string
+          quantity: number
+          supplier_id: string | null
+          total_price: number | null
+          unit: string
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          area_id?: string | null
+          category?: string
+          created_at?: string
+          date?: string
+          expense_id?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          project_id: string
+          quantity: number
+          supplier_id?: string | null
+          total_price?: never
+          unit?: string
+          unit_price?: number
+        }
+        Update: {
+          area_id?: string | null
+          category?: string
+          created_at?: string
+          date?: string
+          expense_id?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          project_id?: string
+          quantity?: number
+          supplier_id?: string | null
+          total_price?: never
+          unit?: string
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "materials_area_fk"
+            columns: ["area_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "areas"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "materials_expense_fk"
+            columns: ["expense_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "expenses"
+            referencedColumns: ["id", "project_id"]
+          },
+          {
+            foreignKeyName: "materials_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "materials_supplier_fk"
+            columns: ["supplier_id", "project_id"]
+            isOneToOne: false
+            referencedRelation: "suppliers"
+            referencedColumns: ["id", "project_id"]
+          },
+        ]
+      }
+      professionals: {
+        Row: {
+          created_at: string
+          document: string | null
+          id: string
+          name: string
+          notes: string | null
+          phone: string | null
+          pix: string | null
+          project_id: string
+          service: string | null
+          type: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          document?: string | null
+          id?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+          pix?: string | null
+          project_id: string
+          service?: string | null
+          type?: string
+        }
+        Update: {
+          created_at?: string
+          document?: string | null
+          id?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          pix?: string | null
+          project_id?: string
+          service?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "professionals_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -32,6 +507,121 @@ export type Database = {
           id?: string
         }
         Relationships: []
+      }
+      project_members: {
+        Row: {
+          created_at: string
+          id: string
+          project_id: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          project_id: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          project_id?: string
+          role?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_members_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          name: string
+          start_date: string | null
+          target_date: string | null
+          total_budget: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name: string
+          start_date?: string | null
+          target_date?: string | null
+          total_budget?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          name?: string
+          start_date?: string | null
+          target_date?: string | null
+          total_budget?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      suppliers: {
+        Row: {
+          category: string
+          contact: string | null
+          created_at: string
+          id: string
+          kind: string
+          name: string
+          notes: string | null
+          phone: string | null
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          contact?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          name: string
+          notes?: string | null
+          phone?: string | null
+          project_id: string
+        }
+        Update: {
+          category?: string
+          contact?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          name?: string
+          notes?: string | null
+          phone?: string | null
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "suppliers_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
