@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Empty, PageHeader, Stat, StatusBadge } from "@/components/finance/ui";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/pagamentos")({
+export const Route = createFileRoute("/_authenticated/pagamentos")({
   head: pageHead("Pagamentos", "Próximas parcelas, despesas pendentes e saldos de mão de obra a pagar."),
   component: Page,
 });

@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/finance/ui";
 import { CrudList } from "@/components/finance/CrudList";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/materiais")({
+export const Route = createFileRoute("/_authenticated/materiais")({
   head: pageHead("Materiais", "Lista de materiais comprados para a reforma: quantidades, preços e fornecedores."),
   component: Page,
 });

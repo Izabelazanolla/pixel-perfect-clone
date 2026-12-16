@@ -6,7 +6,7 @@ import { Bar, PageHeader } from "@/components/finance/ui";
 import { CrudList } from "@/components/finance/CrudList";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/areas")({
+export const Route = createFileRoute("/_authenticated/areas")({
   head: pageHead("Áreas da reforma", "Casa, área do fundo, paisagismo e outras áreas com orçamento próprio."),
   component: Page,
 });

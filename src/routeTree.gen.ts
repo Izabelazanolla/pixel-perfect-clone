@@ -9,144 +9,196 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AreasRouteImport } from './routes/areas'
-import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
-import { Route as FornecedoresRouteImport } from './routes/fornecedores'
-import { Route as GastosRouteImport } from './routes/gastos'
-import { Route as MaoDeObraRouteImport } from './routes/mao-de-obra'
-import { Route as MateriaisRouteImport } from './routes/materiais'
-import { Route as NovaDespesaRouteImport } from './routes/nova-despesa'
-import { Route as OrcamentoRouteImport } from './routes/orcamento'
-import { Route as PagamentosRouteImport } from './routes/pagamentos'
-import { Route as ProfissionaisRouteImport } from './routes/profissionais'
-import { Route as RelatoriosRouteImport } from './routes/relatorios'
-import { Route as MaoDeObraIndexRouteImport } from './routes/mao-de-obra.index'
-import { Route as MaoDeObraIdRouteImport } from './routes/mao-de-obra.$id'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAreasRouteImport } from './routes/_authenticated/areas'
+import { Route as AuthenticatedConfiguracoesRouteImport } from './routes/_authenticated/configuracoes'
+import { Route as AuthenticatedFornecedoresRouteImport } from './routes/_authenticated/fornecedores'
+import { Route as AuthenticatedGastosRouteImport } from './routes/_authenticated/gastos'
+import { Route as AuthenticatedMaoDeObraRouteImport } from './routes/_authenticated/mao-de-obra'
+import { Route as AuthenticatedMateriaisRouteImport } from './routes/_authenticated/materiais'
+import { Route as AuthenticatedNovaDespesaRouteImport } from './routes/_authenticated/nova-despesa'
+import { Route as AuthenticatedOrcamentoRouteImport } from './routes/_authenticated/orcamento'
+import { Route as AuthenticatedPagamentosRouteImport } from './routes/_authenticated/pagamentos'
+import { Route as AuthenticatedProfissionaisRouteImport } from './routes/_authenticated/profissionais'
+import { Route as AuthenticatedRelatoriosRouteImport } from './routes/_authenticated/relatorios'
+import { Route as AuthenticatedMaoDeObraIndexRouteImport } from './routes/_authenticated/mao-de-obra.index'
+import { Route as AuthenticatedMaoDeObraIdRouteImport } from './routes/_authenticated/mao-de-obra.$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AreasRoute = AreasRouteImport.update({
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAreasRoute = AuthenticatedAreasRouteImport.update({
   id: '/areas',
   path: '/areas',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FornecedoresRoute = FornecedoresRouteImport.update({
-  id: '/fornecedores',
-  path: '/fornecedores',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GastosRoute = GastosRouteImport.update({
+const AuthenticatedConfiguracoesRoute =
+  AuthenticatedConfiguracoesRouteImport.update({
+    id: '/configuracoes',
+    path: '/configuracoes',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedFornecedoresRoute =
+  AuthenticatedFornecedoresRouteImport.update({
+    id: '/fornecedores',
+    path: '/fornecedores',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedGastosRoute = AuthenticatedGastosRouteImport.update({
   id: '/gastos',
   path: '/gastos',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MaoDeObraRoute = MaoDeObraRouteImport.update({
+const AuthenticatedMaoDeObraRoute = AuthenticatedMaoDeObraRouteImport.update({
   id: '/mao-de-obra',
   path: '/mao-de-obra',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MateriaisRoute = MateriaisRouteImport.update({
+const AuthenticatedMateriaisRoute = AuthenticatedMateriaisRouteImport.update({
   id: '/materiais',
   path: '/materiais',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const NovaDespesaRoute = NovaDespesaRouteImport.update({
-  id: '/nova-despesa',
-  path: '/nova-despesa',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OrcamentoRoute = OrcamentoRouteImport.update({
+const AuthenticatedNovaDespesaRoute =
+  AuthenticatedNovaDespesaRouteImport.update({
+    id: '/nova-despesa',
+    path: '/nova-despesa',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedOrcamentoRoute = AuthenticatedOrcamentoRouteImport.update({
   id: '/orcamento',
   path: '/orcamento',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const PagamentosRoute = PagamentosRouteImport.update({
+const AuthenticatedPagamentosRoute = AuthenticatedPagamentosRouteImport.update({
   id: '/pagamentos',
   path: '/pagamentos',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const ProfissionaisRoute = ProfissionaisRouteImport.update({
-  id: '/profissionais',
-  path: '/profissionais',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RelatoriosRoute = RelatoriosRouteImport.update({
+const AuthenticatedProfissionaisRoute =
+  AuthenticatedProfissionaisRouteImport.update({
+    id: '/profissionais',
+    path: '/profissionais',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedRelatoriosRoute = AuthenticatedRelatoriosRouteImport.update({
   id: '/relatorios',
   path: '/relatorios',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const MaoDeObraIndexRoute = MaoDeObraIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => MaoDeObraRoute,
-} as any)
-const MaoDeObraIdRoute = MaoDeObraIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => MaoDeObraRoute,
-} as any)
+const AuthenticatedMaoDeObraIndexRoute =
+  AuthenticatedMaoDeObraIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedMaoDeObraRoute,
+  } as any)
+const AuthenticatedMaoDeObraIdRoute =
+  AuthenticatedMaoDeObraIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedMaoDeObraRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/areas': typeof AreasRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fornecedores': typeof FornecedoresRoute
-  '/gastos': typeof GastosRoute
-  '/mao-de-obra': typeof MaoDeObraRouteWithChildren
-  '/materiais': typeof MateriaisRoute
-  '/nova-despesa': typeof NovaDespesaRoute
-  '/orcamento': typeof OrcamentoRoute
-  '/pagamentos': typeof PagamentosRoute
-  '/profissionais': typeof ProfissionaisRoute
-  '/relatorios': typeof RelatoriosRoute
-  '/mao-de-obra/$id': typeof MaoDeObraIdRoute
-  '/mao-de-obra/': typeof MaoDeObraIndexRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/areas': typeof AuthenticatedAreasRoute
+  '/configuracoes': typeof AuthenticatedConfiguracoesRoute
+  '/fornecedores': typeof AuthenticatedFornecedoresRoute
+  '/gastos': typeof AuthenticatedGastosRoute
+  '/mao-de-obra': typeof AuthenticatedMaoDeObraRouteWithChildren
+  '/materiais': typeof AuthenticatedMateriaisRoute
+  '/nova-despesa': typeof AuthenticatedNovaDespesaRoute
+  '/orcamento': typeof AuthenticatedOrcamentoRoute
+  '/pagamentos': typeof AuthenticatedPagamentosRoute
+  '/profissionais': typeof AuthenticatedProfissionaisRoute
+  '/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/mao-de-obra/$id': typeof AuthenticatedMaoDeObraIdRoute
+  '/mao-de-obra/': typeof AuthenticatedMaoDeObraIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/areas': typeof AreasRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fornecedores': typeof FornecedoresRoute
-  '/gastos': typeof GastosRoute
-  '/materiais': typeof MateriaisRoute
-  '/nova-despesa': typeof NovaDespesaRoute
-  '/orcamento': typeof OrcamentoRoute
-  '/pagamentos': typeof PagamentosRoute
-  '/profissionais': typeof ProfissionaisRoute
-  '/relatorios': typeof RelatoriosRoute
-  '/mao-de-obra/$id': typeof MaoDeObraIdRoute
-  '/mao-de-obra': typeof MaoDeObraIndexRoute
+  '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/areas': typeof AuthenticatedAreasRoute
+  '/configuracoes': typeof AuthenticatedConfiguracoesRoute
+  '/fornecedores': typeof AuthenticatedFornecedoresRoute
+  '/gastos': typeof AuthenticatedGastosRoute
+  '/materiais': typeof AuthenticatedMateriaisRoute
+  '/nova-despesa': typeof AuthenticatedNovaDespesaRoute
+  '/orcamento': typeof AuthenticatedOrcamentoRoute
+  '/pagamentos': typeof AuthenticatedPagamentosRoute
+  '/profissionais': typeof AuthenticatedProfissionaisRoute
+  '/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/': typeof AuthenticatedIndexRoute
+  '/mao-de-obra/$id': typeof AuthenticatedMaoDeObraIdRoute
+  '/mao-de-obra': typeof AuthenticatedMaoDeObraIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/areas': typeof AreasRoute
-  '/configuracoes': typeof ConfiguracoesRoute
-  '/fornecedores': typeof FornecedoresRoute
-  '/gastos': typeof GastosRoute
-  '/mao-de-obra': typeof MaoDeObraRouteWithChildren
-  '/materiais': typeof MateriaisRoute
-  '/nova-despesa': typeof NovaDespesaRoute
-  '/orcamento': typeof OrcamentoRoute
-  '/pagamentos': typeof PagamentosRoute
-  '/profissionais': typeof ProfissionaisRoute
-  '/relatorios': typeof RelatoriosRoute
-  '/mao-de-obra/$id': typeof MaoDeObraIdRoute
-  '/mao-de-obra/': typeof MaoDeObraIndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
+  '/recuperar-senha': typeof RecuperarSenhaRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/areas': typeof AuthenticatedAreasRoute
+  '/_authenticated/configuracoes': typeof AuthenticatedConfiguracoesRoute
+  '/_authenticated/fornecedores': typeof AuthenticatedFornecedoresRoute
+  '/_authenticated/gastos': typeof AuthenticatedGastosRoute
+  '/_authenticated/mao-de-obra': typeof AuthenticatedMaoDeObraRouteWithChildren
+  '/_authenticated/materiais': typeof AuthenticatedMateriaisRoute
+  '/_authenticated/nova-despesa': typeof AuthenticatedNovaDespesaRoute
+  '/_authenticated/orcamento': typeof AuthenticatedOrcamentoRoute
+  '/_authenticated/pagamentos': typeof AuthenticatedPagamentosRoute
+  '/_authenticated/profissionais': typeof AuthenticatedProfissionaisRoute
+  '/_authenticated/relatorios': typeof AuthenticatedRelatoriosRoute
+  '/_authenticated/': typeof AuthenticatedIndexRoute
+  '/_authenticated/mao-de-obra/$id': typeof AuthenticatedMaoDeObraIdRoute
+  '/_authenticated/mao-de-obra/': typeof AuthenticatedMaoDeObraIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
+    | '/cadastro'
+    | '/recuperar-senha'
+    | '/reset-password'
     | '/areas'
     | '/configuracoes'
     | '/fornecedores'
@@ -162,7 +214,10 @@ export interface FileRouteTypes {
     | '/mao-de-obra/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/auth'
+    | '/cadastro'
+    | '/recuperar-senha'
+    | '/reset-password'
     | '/areas'
     | '/configuracoes'
     | '/fornecedores'
@@ -173,171 +228,233 @@ export interface FileRouteTypes {
     | '/pagamentos'
     | '/profissionais'
     | '/relatorios'
+    | '/'
     | '/mao-de-obra/$id'
     | '/mao-de-obra'
   id:
     | '__root__'
-    | '/'
-    | '/areas'
-    | '/configuracoes'
-    | '/fornecedores'
-    | '/gastos'
-    | '/mao-de-obra'
-    | '/materiais'
-    | '/nova-despesa'
-    | '/orcamento'
-    | '/pagamentos'
-    | '/profissionais'
-    | '/relatorios'
-    | '/mao-de-obra/$id'
-    | '/mao-de-obra/'
+    | '/_authenticated'
+    | '/auth'
+    | '/cadastro'
+    | '/recuperar-senha'
+    | '/reset-password'
+    | '/_authenticated/areas'
+    | '/_authenticated/configuracoes'
+    | '/_authenticated/fornecedores'
+    | '/_authenticated/gastos'
+    | '/_authenticated/mao-de-obra'
+    | '/_authenticated/materiais'
+    | '/_authenticated/nova-despesa'
+    | '/_authenticated/orcamento'
+    | '/_authenticated/pagamentos'
+    | '/_authenticated/profissionais'
+    | '/_authenticated/relatorios'
+    | '/_authenticated/'
+    | '/_authenticated/mao-de-obra/$id'
+    | '/_authenticated/mao-de-obra/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AreasRoute: typeof AreasRoute
-  ConfiguracoesRoute: typeof ConfiguracoesRoute
-  FornecedoresRoute: typeof FornecedoresRoute
-  GastosRoute: typeof GastosRoute
-  MaoDeObraRoute: typeof MaoDeObraRouteWithChildren
-  MateriaisRoute: typeof MateriaisRoute
-  NovaDespesaRoute: typeof NovaDespesaRoute
-  OrcamentoRoute: typeof OrcamentoRoute
-  PagamentosRoute: typeof PagamentosRoute
-  ProfissionaisRoute: typeof ProfissionaisRoute
-  RelatoriosRoute: typeof RelatoriosRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  CadastroRoute: typeof CadastroRoute
+  RecuperarSenhaRoute: typeof RecuperarSenhaRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar-senha': {
+      id: '/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof RecuperarSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/': {
+      id: '/_authenticated/'
       path: '/'
       fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/areas': {
-      id: '/areas'
+    '/_authenticated/areas': {
+      id: '/_authenticated/areas'
       path: '/areas'
       fullPath: '/areas'
-      preLoaderRoute: typeof AreasRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedAreasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/configuracoes': {
-      id: '/configuracoes'
+    '/_authenticated/configuracoes': {
+      id: '/_authenticated/configuracoes'
       path: '/configuracoes'
       fullPath: '/configuracoes'
-      preLoaderRoute: typeof ConfiguracoesRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedConfiguracoesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/fornecedores': {
-      id: '/fornecedores'
+    '/_authenticated/fornecedores': {
+      id: '/_authenticated/fornecedores'
       path: '/fornecedores'
       fullPath: '/fornecedores'
-      preLoaderRoute: typeof FornecedoresRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedFornecedoresRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/gastos': {
-      id: '/gastos'
+    '/_authenticated/gastos': {
+      id: '/_authenticated/gastos'
       path: '/gastos'
       fullPath: '/gastos'
-      preLoaderRoute: typeof GastosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedGastosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/mao-de-obra': {
-      id: '/mao-de-obra'
+    '/_authenticated/mao-de-obra': {
+      id: '/_authenticated/mao-de-obra'
       path: '/mao-de-obra'
       fullPath: '/mao-de-obra'
-      preLoaderRoute: typeof MaoDeObraRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedMaoDeObraRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/materiais': {
-      id: '/materiais'
+    '/_authenticated/materiais': {
+      id: '/_authenticated/materiais'
       path: '/materiais'
       fullPath: '/materiais'
-      preLoaderRoute: typeof MateriaisRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedMateriaisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/nova-despesa': {
-      id: '/nova-despesa'
+    '/_authenticated/nova-despesa': {
+      id: '/_authenticated/nova-despesa'
       path: '/nova-despesa'
       fullPath: '/nova-despesa'
-      preLoaderRoute: typeof NovaDespesaRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedNovaDespesaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/orcamento': {
-      id: '/orcamento'
+    '/_authenticated/orcamento': {
+      id: '/_authenticated/orcamento'
       path: '/orcamento'
       fullPath: '/orcamento'
-      preLoaderRoute: typeof OrcamentoRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedOrcamentoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/pagamentos': {
-      id: '/pagamentos'
+    '/_authenticated/pagamentos': {
+      id: '/_authenticated/pagamentos'
       path: '/pagamentos'
       fullPath: '/pagamentos'
-      preLoaderRoute: typeof PagamentosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedPagamentosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/profissionais': {
-      id: '/profissionais'
+    '/_authenticated/profissionais': {
+      id: '/_authenticated/profissionais'
       path: '/profissionais'
       fullPath: '/profissionais'
-      preLoaderRoute: typeof ProfissionaisRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedProfissionaisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/relatorios': {
-      id: '/relatorios'
+    '/_authenticated/relatorios': {
+      id: '/_authenticated/relatorios'
       path: '/relatorios'
       fullPath: '/relatorios'
-      preLoaderRoute: typeof RelatoriosRouteImport
-      parentRoute: typeof rootRouteImport
+      preLoaderRoute: typeof AuthenticatedRelatoriosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/mao-de-obra/': {
-      id: '/mao-de-obra/'
+    '/_authenticated/mao-de-obra/': {
+      id: '/_authenticated/mao-de-obra/'
       path: '/'
       fullPath: '/mao-de-obra/'
-      preLoaderRoute: typeof MaoDeObraIndexRouteImport
-      parentRoute: typeof MaoDeObraRoute
+      preLoaderRoute: typeof AuthenticatedMaoDeObraIndexRouteImport
+      parentRoute: typeof AuthenticatedMaoDeObraRoute
     }
-    '/mao-de-obra/$id': {
-      id: '/mao-de-obra/$id'
+    '/_authenticated/mao-de-obra/$id': {
+      id: '/_authenticated/mao-de-obra/$id'
       path: '/$id'
       fullPath: '/mao-de-obra/$id'
-      preLoaderRoute: typeof MaoDeObraIdRouteImport
-      parentRoute: typeof MaoDeObraRoute
+      preLoaderRoute: typeof AuthenticatedMaoDeObraIdRouteImport
+      parentRoute: typeof AuthenticatedMaoDeObraRoute
     }
   }
 }
 
-interface MaoDeObraRouteChildren {
-  MaoDeObraIdRoute: typeof MaoDeObraIdRoute
-  MaoDeObraIndexRoute: typeof MaoDeObraIndexRoute
+interface AuthenticatedMaoDeObraRouteChildren {
+  AuthenticatedMaoDeObraIdRoute: typeof AuthenticatedMaoDeObraIdRoute
+  AuthenticatedMaoDeObraIndexRoute: typeof AuthenticatedMaoDeObraIndexRoute
 }
 
-const MaoDeObraRouteChildren: MaoDeObraRouteChildren = {
-  MaoDeObraIdRoute: MaoDeObraIdRoute,
-  MaoDeObraIndexRoute: MaoDeObraIndexRoute,
+const AuthenticatedMaoDeObraRouteChildren: AuthenticatedMaoDeObraRouteChildren =
+  {
+    AuthenticatedMaoDeObraIdRoute: AuthenticatedMaoDeObraIdRoute,
+    AuthenticatedMaoDeObraIndexRoute: AuthenticatedMaoDeObraIndexRoute,
+  }
+
+const AuthenticatedMaoDeObraRouteWithChildren =
+  AuthenticatedMaoDeObraRoute._addFileChildren(
+    AuthenticatedMaoDeObraRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAreasRoute: typeof AuthenticatedAreasRoute
+  AuthenticatedConfiguracoesRoute: typeof AuthenticatedConfiguracoesRoute
+  AuthenticatedFornecedoresRoute: typeof AuthenticatedFornecedoresRoute
+  AuthenticatedGastosRoute: typeof AuthenticatedGastosRoute
+  AuthenticatedMaoDeObraRoute: typeof AuthenticatedMaoDeObraRouteWithChildren
+  AuthenticatedMateriaisRoute: typeof AuthenticatedMateriaisRoute
+  AuthenticatedNovaDespesaRoute: typeof AuthenticatedNovaDespesaRoute
+  AuthenticatedOrcamentoRoute: typeof AuthenticatedOrcamentoRoute
+  AuthenticatedPagamentosRoute: typeof AuthenticatedPagamentosRoute
+  AuthenticatedProfissionaisRoute: typeof AuthenticatedProfissionaisRoute
+  AuthenticatedRelatoriosRoute: typeof AuthenticatedRelatoriosRoute
+  AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
-const MaoDeObraRouteWithChildren = MaoDeObraRoute._addFileChildren(
-  MaoDeObraRouteChildren,
-)
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAreasRoute: AuthenticatedAreasRoute,
+  AuthenticatedConfiguracoesRoute: AuthenticatedConfiguracoesRoute,
+  AuthenticatedFornecedoresRoute: AuthenticatedFornecedoresRoute,
+  AuthenticatedGastosRoute: AuthenticatedGastosRoute,
+  AuthenticatedMaoDeObraRoute: AuthenticatedMaoDeObraRouteWithChildren,
+  AuthenticatedMateriaisRoute: AuthenticatedMateriaisRoute,
+  AuthenticatedNovaDespesaRoute: AuthenticatedNovaDespesaRoute,
+  AuthenticatedOrcamentoRoute: AuthenticatedOrcamentoRoute,
+  AuthenticatedPagamentosRoute: AuthenticatedPagamentosRoute,
+  AuthenticatedProfissionaisRoute: AuthenticatedProfissionaisRoute,
+  AuthenticatedRelatoriosRoute: AuthenticatedRelatoriosRoute,
+  AuthenticatedIndexRoute: AuthenticatedIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AreasRoute: AreasRoute,
-  ConfiguracoesRoute: ConfiguracoesRoute,
-  FornecedoresRoute: FornecedoresRoute,
-  GastosRoute: GastosRoute,
-  MaoDeObraRoute: MaoDeObraRouteWithChildren,
-  MateriaisRoute: MateriaisRoute,
-  NovaDespesaRoute: NovaDespesaRoute,
-  OrcamentoRoute: OrcamentoRoute,
-  PagamentosRoute: PagamentosRoute,
-  ProfissionaisRoute: ProfissionaisRoute,
-  RelatoriosRoute: RelatoriosRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  CadastroRoute: CadastroRoute,
+  RecuperarSenhaRoute: RecuperarSenhaRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

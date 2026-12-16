@@ -12,8 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { FinanceProvider } from "@/lib/finance/store";
-import { AppShell } from "@/components/finance/AppShell";
+import { SessionProvider } from "@/lib/auth/session";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -124,12 +123,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <FinanceProvider>
-        <AppShell>
-          <Outlet />
-        </AppShell>
+      <SessionProvider>
+        <Outlet />
         <Toaster richColors position="top-center" />
-      </FinanceProvider>
+      </SessionProvider>
     </QueryClientProvider>
   );
 }

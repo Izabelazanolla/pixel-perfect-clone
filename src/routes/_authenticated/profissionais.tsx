@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/finance/ui";
 import { CrudList } from "@/components/finance/CrudList";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/profissionais")({
+export const Route = createFileRoute("/_authenticated/profissionais")({
   head: pageHead("Profissionais", "Cadastro de pedreiros, eletricistas, jardineiros e outros profissionais da obra."),
   component: Page,
 });

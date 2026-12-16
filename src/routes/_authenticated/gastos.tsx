@@ -8,7 +8,7 @@ import { Empty, PageHeader, StatusBadge } from "@/components/finance/ui";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/gastos")({
+export const Route = createFileRoute("/_authenticated/gastos")({
   head: pageHead("Gastos", "Histórico de todos os lançamentos da reforma com filtros e busca."),
   component: Gastos,
 });

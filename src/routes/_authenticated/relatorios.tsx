@@ -5,7 +5,7 @@ import { PageHeader, Section } from "@/components/finance/ui";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/relatorios")({
+export const Route = createFileRoute("/_authenticated/relatorios")({
   head: pageHead("Relatórios", "Relatórios da reforma por área, categoria, profissional, fornecedor e mês."),
   component: Page,
 });

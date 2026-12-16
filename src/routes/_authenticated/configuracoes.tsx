@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader, Section } from "@/components/finance/ui";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/configuracoes")({
+export const Route = createFileRoute("/_authenticated/configuracoes")({
   head: pageHead("Configurações", "Exportar dados, restaurar exemplos ou começar o controle do zero."),
   component: Page,
 });

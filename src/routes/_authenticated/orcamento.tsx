@@ -4,7 +4,7 @@ import { areaTotals, brl, overallTotals } from "@/lib/finance/calc";
 import { Bar, PageHeader, Section } from "@/components/finance/ui";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/orcamento")({
+export const Route = createFileRoute("/_authenticated/orcamento")({
   head: pageHead("Orçamento", "Orçamento geral e por área, com quanto foi gasto e quanto ainda resta."),
   component: Page,
 });

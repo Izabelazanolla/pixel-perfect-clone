@@ -4,6 +4,7 @@ import {
   LayoutDashboard, Receipt, PlusCircle, HardHat, Users, Package, Store, MapPinned, PiggyBank, CalendarClock, BarChart3, Settings, Menu,
 } from "lucide-react";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { AccountControl } from "@/components/auth/AccountControl";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -57,6 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 overflow-y-auto border-r border-sidebar-border bg-sidebar px-3 py-6 lg:block">
         <Brand />
         <NavList />
+        <AccountControl />
       </aside>
 
       <header className="sticky top-0 z-30 flex items-center justify-between border-b bg-background/90 px-4 py-3 backdrop-blur lg:hidden">
@@ -68,6 +70,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <Brand />
           <NavList onNavigate={() => setOpen(false)} />
+          <AccountControl />
         </SheetContent>
       </Sheet>
 

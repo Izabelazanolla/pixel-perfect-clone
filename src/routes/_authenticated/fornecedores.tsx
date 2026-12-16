@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/finance/ui";
 import { CrudList } from "@/components/finance/CrudList";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/fornecedores")({
+export const Route = createFileRoute("/_authenticated/fornecedores")({
   head: pageHead("Fornecedores", "Lojas e pessoas de quem compramos, com o total gasto em cada uma."),
   component: Page,
 });

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/finance/meta";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/nova-despesa")({
+export const Route = createFileRoute("/_authenticated/nova-despesa")({
   head: pageHead("Nova despesa", "Registre rapidamente um gasto da reforma, à vista ou parcelado."),
   component: NewExpense,
 });

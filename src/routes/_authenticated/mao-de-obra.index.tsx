@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/finance/meta";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/mao-de-obra/")({
+export const Route = createFileRoute("/_authenticated/mao-de-obra/")({
   head: pageHead("Mão de obra", "Contratações de profissionais, pagamentos variáveis e saldo a pagar."),
   component: Page,
 });

@@ -7,7 +7,7 @@ import { Bar, PageHeader, Section, Stat, StatusBadge } from "@/components/financ
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_authenticated/")({
   head: pageHead("Dashboard", "Resumo financeiro da reforma: orçamento, gastos, pagos e pendentes por área."),
   component: Dashboard,
 });

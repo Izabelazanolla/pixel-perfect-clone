@@ -10,7 +10,7 @@ import { PaymentDialog } from "@/components/finance/PaymentDialog";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/lib/finance/meta";
 
-export const Route = createFileRoute("/mao-de-obra/$id")({
+export const Route = createFileRoute("/_authenticated/mao-de-obra/$id")({
   head: pageHead("Contratação", "Resumo, histórico de pagamentos e alterações de uma contratação de mão de obra."),
   component: Page,
 });
